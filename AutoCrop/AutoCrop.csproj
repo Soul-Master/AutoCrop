@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <WindowsSdkPackageVersion>10.0.19041.57</WindowsSdkPackageVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Foundation" Version="2.6.5" />
+    <ProjectReference Include="../AutoCrop.Core/AutoCrop.Core.csproj" />
+  </ItemGroup>
+  <!-- Unpackaged WinUI currently generates these files without adding them to the publish list. -->
+  <Target Name="PublishAppXamlResources" AfterTargets="Publish">
+    <ItemGroup>
+      <_AppXamlResource Include="$(OutputPath)$(AssemblyName).pri;$(OutputPath)**/*.xbf"
+                        Exclude="$(OutputPath)publish/**/*;$(PublishDir)**/*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_AppXamlResource)"
+          DestinationFiles="@(_AppXamlResource->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>

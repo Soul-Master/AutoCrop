@@ -1,0 +1,25 @@
+<Application
+    x:Class="AutoCrop.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    RequestedTheme="Light">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+            <Color x:Key="SystemAccentColor">#244FE9</Color>
+            <SolidColorBrush x:Key="PageBrush" Color="#F3F5FA" />
+            <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="LineBrush" Color="#DEE4F0" />
+            <SolidColorBrush x:Key="InkBrush" Color="#17233D" />
+            <SolidColorBrush x:Key="MutedBrush" Color="#50617B" />
+            <SolidColorBrush x:Key="AccentBrush" Color="#244FE9" />
+            <SolidColorBrush x:Key="PaleBlueBrush" Color="#EAF0FF" />
+            <SolidColorBrush x:Key="PaleGreenBrush" Color="#E7F6EE" />
+            <SolidColorBrush x:Key="GreenBrush" Color="#14634A" />
+            <SolidColorBrush x:Key="PaleAmberBrush" Color="#FFF3DF" />
+            <SolidColorBrush x:Key="AmberBrush" Color="#805013" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AutoCrop/AutoCrop.csproj" />
+  <Project Path="AutoCrop.Core/AutoCrop.Core.csproj" />
+  <Project Path="AutoCrop.Tests/AutoCrop.Tests.csproj" />
+</Solution>
